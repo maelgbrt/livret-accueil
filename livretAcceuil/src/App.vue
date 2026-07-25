@@ -1,47 +1,81 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <body>
+    <router-view />
+  </body>
 </template>
 
-<style scoped>
+<script setup lang="ts">
+
+</script>
+
+<style>
+* {
+  padding: 0;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  color: white;
+
+}
+header{
+  position: relative;
+}
+
+body{
+  height: 100%;
+}
+
+h1,h2,h3{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+
+
+.back {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  /* centre verticalement */
+}
+
+.back svg {
+  width: 40px;
+  /* 80px risque d'être énorme pour une flèche retour */
+  stroke-width: 2;
+  color: white;
+  transition: 0.3s
+}
+
+.back svg:hover {
+  transform: translateX(-10px);
+  transition: 0.3s
+}
+
 header {
-  line-height: 1.5;
+  position: relative;
+  /* nécessaire pour que .back se positionne par rapport au header */
+  display: flex;
+  flex-direction: column;
+  color: white;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+
+h2,
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+h2 svg {
+  width: 40px;
+  color: white;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+h3 svg {
+  width: 30px;
+  color: white;
 }
 </style>
